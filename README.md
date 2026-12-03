@@ -23,6 +23,10 @@ limitations under the License.
 
 CWL to OGC API - Records Transpiler-Mate Plugin.
 
+> [!IMPORTANT]
+> Starting with version 0.4.0, Python 3.10 support has been removed because it has
+> reached end of life (EOL). Python 3.15 is now supported.
+
 ## Project conventions
 
 This project is templated a Hatch-based Python package with:

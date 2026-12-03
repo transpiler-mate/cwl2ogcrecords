@@ -13,7 +13,7 @@
 # limitations under the License.
 
 [build-system]
-requires = ["hatchling>=1.32.4"]
+requires = ["hatchling>=1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -21,7 +21,7 @@ name = "cwl2ogcrecords"
 dynamic = ["version"]
 description = "CWL to OGC API - Records Transpiler-Mate Plugin."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 keywords = [
@@ -38,16 +38,16 @@ classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Programming Language :: Python",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
 dependencies = [
-  "transpiler-mate-api>=1.0.0",
+  "transpiler-mate-api>=1.1.0",
   "loguru==0.7.3",
   "pystac-ext-ogc-record>=1.1.0", # 1.0.0 has datetime serialization bugs
   "pystac-ext-application>=0.1.0",
@@ -134,7 +134,7 @@ exclude_lines = [
 skip-install = false
 dependencies = [
   "click>=8.4.2,<9",
-  "pytest>=9.1.1,<10",
+  "pytest>=9.2.0,<10",
   "pytest-cov>=7.1.0,<8",
 ]
 
@@ -145,7 +145,7 @@ test-cov = "pytest --cov=cwl2ogcrecords --cov-report=term-missing --cov-report=x
 test-show-setup = "pytest --setup-show {args:tests}"
 
 [[tool.hatch.envs.test.matrix]]
-python = ["3.10", "3.11", "3.12", "3.13", "3.14"]
+python = ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
 # ---------------------------------------------------------------------------
 # Pytest
@@ -174,7 +174,7 @@ dependencies = [
   "ruff>=0.16.0",
   "bandit>=1.9.4",
   "click>=8.4.2,<9",
-  "pytest>=9.1.1,<10",
+  "pytest>=9.2.0,<10",
 ]
 
 # ---------------------------------------------------------------------------
@@ -327,6 +327,6 @@ check = [
 [project.optional-dependencies]
 test = [
   "click>=8.4.2,<9",
-  "pytest>=9.1.1,<10",
+  "pytest>=9.2.0,<10",
   "pytest-cov>=7.1.0,<8"
 ]

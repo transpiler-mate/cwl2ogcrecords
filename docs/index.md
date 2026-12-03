@@ -27,6 +27,11 @@ the `pystac-ext-ogc-record` dependency.
     See [workflow metadata enrichment](reference/plugin.md#workflow-metadata-enrichment)
     for the supported options and automatic metadata mappings.
 
+!!! important "Python version support"
+
+    Starting with version 0.4.0, Python 3.10 support has been removed because it has
+    reached end of life (EOL). Python 3.15 is now supported.
+
 ## Get started
 
 Install the plugin in the same environment as the Transpiler-Mate CLI:

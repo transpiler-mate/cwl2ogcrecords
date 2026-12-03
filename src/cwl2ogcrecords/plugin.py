@@ -20,7 +20,7 @@ import hashlib
 import json
 import re
 import uuid
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Annotated, Protocol, runtime_checkable
@@ -225,7 +225,7 @@ def _add_publication_metadata(record: OGCRecord, last_modified: str | None) -> N
     if not last_modified:
         return
     try:
-        published = _to_datetime(parsedate_to_datetime(last_modified)).astimezone(timezone.utc)
+        published = _to_datetime(parsedate_to_datetime(last_modified)).astimezone(UTC)
     except (ValueError, OverflowError):
         logger.debug("Ignoring invalid Last-Modified header for publication metadata")
         return
@@ -324,8 +324,8 @@ def _to_datetime(value: date | datetime) -> datetime:
     if isinstance(value, datetime):
         if value.tzinfo:
             return value
-        return value.replace(tzinfo=timezone.utc)
-    return datetime.combine(value, datetime.min.time(), tzinfo=timezone.utc)
+        return value.replace(tzinfo=UTC)
+    return datetime.combine(value, datetime.min.time(), tzinfo=UTC)
 
 
 def _add_kw_themes(metadata: SoftwareApplication, record: OGCRecord) -> None:
@@ -359,6 +359,8 @@ def _add_kw_themes(metadata: SoftwareApplication, record: OGCRecord) -> None:
 
 def _add_help_links(metadata: SoftwareApplication, record: OGCRecord) -> None:
     """Add help links for software documentation with a URL."""
+    if metadata.software_help is None:
+        return
     for creative_work in (
         metadata.software_help
         if isinstance(metadata.software_help, list)
@@ -396,9 +398,11 @@ def _participant_contact(agent: Person | Organization, roles: list[str]) -> Cont
     if isinstance(agent, Organization):
         contact = OrganizationContact(organization=agent.name, roles=roles)
     else:
-        contact = NamedContact(name=f"{agent.family_name}, {agent.given_name}", roles=roles)
+        contact = NamedContact(name=agent.full_name, roles=roles)
         affiliations = (
-            agent.affiliation if isinstance(agent.affiliation, list) else [agent.affiliation]
+            agent.affiliation
+            if isinstance(agent.affiliation, list)
+            else ([agent.affiliation] if agent.affiliation is not None else [])
         )
         if affiliations:
             contact["organization"] = affiliations[0].name
@@ -421,7 +425,8 @@ def _to_contacts(metadata: SoftwareApplication) -> list[Contact]:
             else [metadata.contributor]
         )
         contacts.extend(_to_contact(contributor, "contributor") for contributor in contributors)
-    contacts.append(_to_contact(metadata.publisher, "publisher"))
+    if metadata.publisher is not None:
+        contacts.append(_to_contact(metadata.publisher, "publisher"))
     return contacts
 
 
@@ -478,7 +483,7 @@ def cwl2ogcrecords(context: TranspilerContext, options: CWL2OGCAPIRecordsOptions
         id=context.process_id if context.process_id else f"urn:uuid:{uuid.uuid4()}",
     )
     record.created = _to_datetime(context.metadata.date_created)
-    record.updated = _to_datetime(datetime.now(timezone.utc))
+    record.updated = _to_datetime(datetime.now(UTC))
     record.title = context.metadata.name
     record.description = context.metadata.description if context.metadata.description else None
     record.language = __DEFAULT_LANGUAGE__
