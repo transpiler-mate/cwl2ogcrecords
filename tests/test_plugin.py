@@ -877,3 +877,18 @@ def test_author_role_names_are_responsibilities(
         "roles": expected_roles,
         "emails": [{"value": "ada@example.org"}],
     }
+
+
+def test_optional_metadata_and_full_name(context: TranspilerContext, tmp_path: Path) -> None:
+    context.metadata.publisher = None
+    context.metadata.software_help = None
+    context.metadata.author = Person(name="Ada Lovelace", email="ada@example.org")
+    record = _execute(context, tmp_path / "record.json")
+    properties = record["properties"]
+    assert isinstance(properties, dict)
+    assert properties["contacts"] == [
+        {"name": "Ada Lovelace", "roles": ["author"], "emails": [{"value": "ada@example.org"}]}
+    ]
+    links = record["links"]
+    assert isinstance(links, list)
+    assert not any(link["rel"] == "help" for link in links)

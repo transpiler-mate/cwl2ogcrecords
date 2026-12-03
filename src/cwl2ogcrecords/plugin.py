@@ -359,6 +359,8 @@ def _add_kw_themes(metadata: SoftwareApplication, record: OGCRecord) -> None:
 
 def _add_help_links(metadata: SoftwareApplication, record: OGCRecord) -> None:
     """Add help links for software documentation with a URL."""
+    if metadata.software_help is None:
+        return
     for creative_work in (
         metadata.software_help
         if isinstance(metadata.software_help, list)
@@ -396,9 +398,11 @@ def _participant_contact(agent: Person | Organization, roles: list[str]) -> Cont
     if isinstance(agent, Organization):
         contact = OrganizationContact(organization=agent.name, roles=roles)
     else:
-        contact = NamedContact(name=f"{agent.family_name}, {agent.given_name}", roles=roles)
+        contact = NamedContact(name=agent.full_name, roles=roles)
         affiliations = (
-            agent.affiliation if isinstance(agent.affiliation, list) else [agent.affiliation]
+            agent.affiliation
+            if isinstance(agent.affiliation, list)
+            else ([agent.affiliation] if agent.affiliation is not None else [])
         )
         if affiliations:
             contact["organization"] = affiliations[0].name
@@ -421,7 +425,8 @@ def _to_contacts(metadata: SoftwareApplication) -> list[Contact]:
             else [metadata.contributor]
         )
         contacts.extend(_to_contact(contributor, "contributor") for contributor in contributors)
-    contacts.append(_to_contact(metadata.publisher, "publisher"))
+    if metadata.publisher is not None:
+        contacts.append(_to_contact(metadata.publisher, "publisher"))
     return contacts
 
 
