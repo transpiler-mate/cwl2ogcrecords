@@ -20,7 +20,7 @@ import hashlib
 import json
 import re
 import uuid
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Annotated, Protocol, runtime_checkable
@@ -225,7 +225,7 @@ def _add_publication_metadata(record: OGCRecord, last_modified: str | None) -> N
     if not last_modified:
         return
     try:
-        published = _to_datetime(parsedate_to_datetime(last_modified)).astimezone(timezone.utc)
+        published = _to_datetime(parsedate_to_datetime(last_modified)).astimezone(UTC)
     except (ValueError, OverflowError):
         logger.debug("Ignoring invalid Last-Modified header for publication metadata")
         return
@@ -324,8 +324,8 @@ def _to_datetime(value: date | datetime) -> datetime:
     if isinstance(value, datetime):
         if value.tzinfo:
             return value
-        return value.replace(tzinfo=timezone.utc)
-    return datetime.combine(value, datetime.min.time(), tzinfo=timezone.utc)
+        return value.replace(tzinfo=UTC)
+    return datetime.combine(value, datetime.min.time(), tzinfo=UTC)
 
 
 def _add_kw_themes(metadata: SoftwareApplication, record: OGCRecord) -> None:
@@ -483,7 +483,7 @@ def cwl2ogcrecords(context: TranspilerContext, options: CWL2OGCAPIRecordsOptions
         id=context.process_id if context.process_id else f"urn:uuid:{uuid.uuid4()}",
     )
     record.created = _to_datetime(context.metadata.date_created)
-    record.updated = _to_datetime(datetime.now(timezone.utc))
+    record.updated = _to_datetime(datetime.now(UTC))
     record.title = context.metadata.name
     record.description = context.metadata.description if context.metadata.description else None
     record.language = __DEFAULT_LANGUAGE__

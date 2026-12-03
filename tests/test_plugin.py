@@ -15,7 +15,7 @@
 from __future__ import annotations
 
 import json
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import Mock, patch
 from uuid import UUID
@@ -114,9 +114,9 @@ def test_serializes_metadata_and_creates_parent_directories(
 ) -> None:
     before = context.metadata.model_dump()
     # Serialized timestamps have whole-second precision.
-    started = datetime.now(timezone.utc).replace(microsecond=0)
+    started = datetime.now(UTC).replace(microsecond=0)
     document = _execute(context, tmp_path / "nested" / "output" / "record.json")
-    finished = datetime.now(timezone.utc)
+    finished = datetime.now(UTC)
     assert document["type"] == "Feature"
     assert document["id"] == "elevation"
     assert document["geometry"] is None
