@@ -23,9 +23,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-03
+
 ### Added
 
 - Restore `application_url` and the generated `--application-url` option as an optional HTTP(S) execution endpoint, emitted as a separate `application` link with media type `application/json` and `application:container="HTTP"`. Keep the `context.source` link with media type `application/cwl`, its CWL metadata, and its file metadata; publication time still comes from the source. Omit the execution link when the option is unset. Consumers can distinguish the two links by relation and media type.
+
+- `transpiler-mate-api` dependency bumpt to v1.1.0 and consequent changes.
 
 ## [0.3.0] - 2026-11-02
 
@@ -72,7 +76,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial project release.
 
-[Unreleased]: https://github.com/transpiler-mate/cwl2ogcrecords/compare/0.3.0...HEAD
+[Unreleased]: https://github.com/transpiler-mate/cwl2ogcrecords/compare/0.4.0...HEAD
+[0.4.0]: https://github.com/transpiler-mate/cwl2ogcrecords/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/transpiler-mate/cwl2ogcrecords/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/transpiler-mate/cwl2ogcrecords/compare/0.1.2...0.2.0
 [0.1.2]: https://github.com/transpiler-mate/cwl2ogcrecords/compare/0.1.1...0.1.2
